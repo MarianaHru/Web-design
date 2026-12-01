@@ -7,7 +7,27 @@
   --white: #ffffff;
   --muted: #a0a0a8;
   --dim: #606068;
+  --accent-dark: #bfe42a;
+  --error: #ff6b6b;
   --shell: 1007px;
+
+  /* шкала відступів (крок 8px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+
+  /* радіуси */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* тіні й анімація */
+  --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  --shadow-accent: 0 12px 32px rgba(212, 255, 57, .12);
+  --speed: .2s;
 }
 
 * {
@@ -139,15 +159,63 @@ textarea {
   color: var(--bg);
   background: var(--accent);
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font: 700 16px "Space Grotesk", sans-serif;
   text-align: center;
 }
 
-.btn.ghost {
+/* Кнопка: базовий клас + модифікатори (БЕМ) */
+.btn {
+  cursor: pointer;
+  transition:
+    background-color var(--speed) ease,
+    color var(--speed) ease,
+    border-color var(--speed) ease,
+    transform var(--speed) ease,
+    box-shadow var(--speed) ease;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--ghost {
   color: var(--white);
   background: transparent;
   border-color: rgba(255, 255, 255, .4);
+}
+
+.btn--ghost:hover {
+  color: var(--accent);
+  background: transparent;
+  border-color: var(--accent);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Видимий фокус для клавіатури (:focus-visible не показується при кліку мишею) */
+a:focus-visible,
+button:focus-visible,
+.nav-toggle:focus-visible ~ .nav .menu {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
 }
 
 .nav-cta {
@@ -162,11 +230,22 @@ textarea {
 }
 
 .hero-photo {
+  display: none;
   position: absolute;
   inset: 0 0 0 42%;
   background:
     url("public/assets/hero-desktop.jpg")
     center / cover no-repeat;
+  filter: brightness(.31) saturate(.45);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0 0 0 42%;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
   filter: brightness(.31) saturate(.45);
 }
 
@@ -464,19 +543,30 @@ textarea {
 .services-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: var(--space-2);
 }
 
-.services-grid article {
-  flex: 1 1 calc(33.333% - 14px);
+/* Картка: блок .card, елементи __icon / __title / __text */
+.card {
+  flex: 1 1 calc(33.333% - var(--space-2));
   height: 300px;
-  padding: 28px 32px;
+  padding: var(--space-3) var(--space-4);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
+  transition:
+    transform var(--speed) ease,
+    border-color var(--speed) ease,
+    box-shadow var(--speed) ease;
 }
 
-.service-icon {
+.card:hover {
+  border-color: rgba(212, 255, 57, .45);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.card__icon {
   width: 56px;
   height: 56px;
   display: grid;
@@ -487,7 +577,7 @@ textarea {
   border-radius: 14px;
 }
 
-.service-icon svg {
+.card__icon svg {
   width: 28px;
   height: 28px;
   fill: none;
@@ -497,12 +587,12 @@ textarea {
   stroke-linejoin: round;
 }
 
-.services-grid h3 {
-  margin: 24px 0 10px;
+.card__title {
+  margin: var(--space-3) 0 10px;
   font: 700 20px "Space Grotesk", sans-serif;
 }
 
-.services-grid p {
+.card__text {
   margin: 0;
   color: var(--muted);
   font-size: 15px;
@@ -705,34 +795,46 @@ textarea {
 }
 
 .pricing {
-  --height: 1143px;
+  height: auto;
   --section-bg: var(--alt);
 }
 
 .pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  align-items: center;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
   margin-top: 46px;
 }
 
+/* Тарифна картка: блок .price-card, модифікатор --popular */
 .price-card {
-  height: 520px;
-  padding: 30px 36px;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
   background: #202126;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--speed) ease,
+    border-color var(--speed) ease,
+    box-shadow var(--speed) ease;
 }
 
-.popular-card {
-  position: relative;
-  height: 580px;
-  padding-top: 50px;
-  border-color: var(--accent);
+.price-card:hover {
+  border-color: rgba(212, 255, 57, .5);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
 }
 
-.popular {
+.price-card--popular {
+  padding-top: calc(var(--space-5) + var(--space-1));
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.price-card__badge {
   position: absolute;
   inset: 0 0 auto;
   height: 32px;
@@ -744,50 +846,50 @@ textarea {
   font: 700 12px "Space Grotesk", sans-serif;
 }
 
-.plan {
+.price-card__plan {
   color: var(--accent);
   font-size: 12px;
 }
 
-.price {
-  margin-top: 16px;
+.price-card__price {
+  margin-top: var(--space-2);
 }
 
-.price strong {
+.price-card__price strong {
   font: 700 42px "Space Grotesk", sans-serif;
 }
 
-.price span {
+.price-card__price span {
   color: var(--muted);
   font-size: 14px;
 }
 
-.price-card > p {
+.price-card__desc {
   color: var(--muted);
   font-size: 14px;
 }
 
-.price-card ul {
-  min-height: 252px;
-  margin: 28px 0 20px;
+.price-card__features {
+  margin: var(--space-3) 0;
   padding: 0;
   list-style: none;
 }
 
-.price-card li {
+.price-card__features li {
   margin: 9px 0;
   color: #d0d0d8;
   font-size: 15px;
 }
 
-.price-card li::before {
+.price-card__features li::before {
   content: "✓";
   margin-right: 12px;
   color: var(--accent);
 }
 
+/* кнопка завжди внизу картки, незалежно від довжини списку */
 .price-card .btn {
-  width: 100%;
+  margin-top: auto;
 }
 
 .custom-price {
@@ -803,11 +905,37 @@ textarea {
 }
 
 .contact {
-  --height: 995px;
-  --section-bg: var(--bg);
+  height: auto;
+  --section-bg: transparent;
+  isolation: isolate;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    url("public/assets/hero-desktop.jpg")
+    center / cover no-repeat;
+}
+
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 36, .82) 0%,
+    rgba(30, 30, 36, .94) 55%,
+    var(--bg) 100%
+  );
 }
 
 .contact-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 464px 464px;
   gap: 80px;
@@ -862,11 +990,13 @@ textarea {
   font-size: 16px;
 }
 
+/* ===== Форма: групи полів, стани, перевірка (лаба 5) ===== */
 .form {
   padding: 38px 44px;
   background: #282930;
   border: 1px solid var(--line);
   border-radius: 22px;
+  color-scheme: dark;
 }
 
 .form h3 {
@@ -874,49 +1004,228 @@ textarea {
   font: 700 26px "Space Grotesk", sans-serif;
 }
 
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+}
+
+.form legend {
+  padding: 0;
+}
+
+.form__legend {
+  margin-bottom: 16px;
+  color: var(--white);
+  font: 700 16px "Space Grotesk", sans-serif;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 16px;
 }
 
-.form label {
-  display: block;
-  margin-bottom: 17px;
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form__label {
   color: var(--muted);
   font-size: 13px;
 }
 
-.form input,
-.form textarea {
+.form__input,
+.form__select,
+.form__textarea {
   width: 100%;
-  margin-top: 7px;
   padding: 14px 16px;
   color: var(--white);
   background: #202126;
   border: 1px solid #44454b;
   border-radius: 12px;
-  outline: 0;
+  font: inherit;
 }
 
-.form input:focus,
-.form textarea:focus {
+.form__input,
+.form__select {
+  height: 48px;
+}
+
+.form__textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.form__input::placeholder,
+.form__textarea::placeholder {
+  color: var(--dim);
+}
+
+.form__input:focus,
+.form__select:focus,
+.form__textarea:focus {
+  outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(212, 255, 57, .25);
 }
 
-.form .btn {
-  width: 100%;
+.form__input:user-invalid,
+.form__select:user-invalid,
+.form__textarea:user-invalid {
+  border-color: var(--error);
 }
 
-.form-note,
-.form-status {
+.form__input:user-invalid:focus,
+.form__select:user-invalid:focus,
+.form__textarea:user-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, .25);
+}
+
+.form__group--radio {
+  gap: 0;
+  margin: 0;
+}
+
+.form__group--radio .form__label {
+  margin-bottom: 10px;
+}
+
+.form__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+
+.form__choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  font-size: 15px;
+}
+
+.form__choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.form__choice--consent {
+  margin-bottom: 22px;
+}
+
+.form__trap {
+  display: none;
+}
+
+.form-note {
   color: var(--dim);
   text-align: center;
   font-size: 13px;
 }
 
-.form-status {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Таблиця порівняння пакетів (лаба 5) ===== */
+.compare {
+  margin-top: 72px;
+}
+
+.compare h3 {
+  margin: 0 0 20px;
+  font: 700 26px "Space Grotesk", sans-serif;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: #202126;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.compare-table caption {
+  caption-side: bottom;
+  padding: 14px 20px;
+  color: var(--dim);
+  font-size: 13px;
+  text-align: left;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.compare-table thead th {
+  color: var(--white);
+  background: #17171b;
+  font: 700 14px "Space Grotesk", sans-serif;
+}
+
+.compare-table thead th[scope="colgroup"] {
   color: var(--accent);
+  text-align: center;
+}
+
+.compare-table tbody th {
+  color: #e0e0e8;
+  font-weight: 500;
+}
+
+.compare-table tbody td {
+  color: var(--muted);
+}
+
+.compare-table tfoot td {
+  border-bottom: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.compare-table tfoot a {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+/* Перший стовпець закріплено: при гортанні він лишається на місці */
+.compare-table thead th[rowspan],
+.compare-table tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #202126;
+}
+
+.compare-table thead th[rowspan] {
+  background: #17171b;
 }
 
 .footer {
@@ -997,6 +1306,84 @@ textarea {
 
 .footer-bottom a {
   margin-left: 24px;
+}
+
+/* ===== Анімації (лаба 7) ===== */
+
+/* 1. transition: поля форми плавно реагують на фокус */
+.form__input,
+.form__select,
+.form__textarea {
+  transition:
+    border-color var(--speed) ease,
+    box-shadow var(--speed) ease;
+}
+
+/* 2. transform: картка кейсу піднімається, фото всередині збільшується */
+.case {
+  transition:
+    transform var(--speed) ease,
+    border-color var(--speed) ease,
+    box-shadow var(--speed) ease;
+}
+
+.case:hover {
+  border-color: rgba(212, 255, 57, .45);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.case-img {
+  overflow: hidden;
+}
+
+.case-img img {
+  transition: transform .3s ease;
+}
+
+.case:hover .case-img img {
+  transform: scale(1.05);
+}
+
+/* 3. @keyframes: послідовна поява першого екрана */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .kicker,
+.hero h1,
+.hero-copy,
+.hero-actions,
+.hero-stats {
+  animation: fade-up .3s ease-out both;
+}
+
+.hero h1 { animation-delay: .04s; }
+.hero-copy { animation-delay: .08s; }
+.hero-actions { animation-delay: .12s; }
+.hero-stats { animation-delay: .16s; }
+
+/* 4. @keyframes: підсвічування розділу після переходу за якорем #contact */
+@keyframes contact-highlight {
+  from { outline-color: var(--accent); }
+  to { outline-color: transparent; }
+}
+
+.contact {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+.contact:target {
+  animation: contact-highlight 1.6s ease;
 }
 
 /* Точка адаптації: .shell (min(100% - 48px, 1007px)) конфліктує
@@ -1111,7 +1498,12 @@ textarea {
     height: 1183px;
   }
 
+  .hero-video {
+    display: none;
+  }
+
   .hero-photo {
+    display: block;
     background-image: url("public/assets/hero-mobile.jpg");
   }
 
@@ -1195,7 +1587,7 @@ textarea {
     flex-direction: column;
   }
 
-  .services-grid article {
+  .card {
     height: auto;
     min-height: 280px;
   }
@@ -1238,21 +1630,13 @@ textarea {
     height: 520px;
   }
 
-  .pricing {
-    --height: 2209px;
-  }
-
   .pricing-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
-  .price-card,
-  .popular-card {
-    height: 560px;
-  }
-
-  .contact {
-    --height: 1523px;
+  /* найпопулярніший тариф піднімаємо на перше місце */
+  .price-card--popular {
+    order: -1;
   }
 
   .form {
@@ -1293,6 +1677,33 @@ textarea {
   *,
   *::before,
   *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-}   
+
+  .btn:hover,
+  .card:hover,
+  .price-card:hover,
+  .case:hover,
+  .case:hover .case-img img {
+    transform: none;
+  }
+
+  .hero .kicker,
+  .hero h1,
+  .hero-copy,
+  .hero-actions,
+  .hero-stats {
+    animation: none;
+  }
+
+  .hero-video {
+    display: none;
+  }
+
+  .hero-photo {
+    display: block;
+  }
+}

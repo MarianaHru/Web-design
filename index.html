@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -73,15 +72,23 @@
 <main>
   <section class="hero">
     <div class="hero-photo" aria-hidden="true"></div>
+    <video
+      class="hero-video"
+      src="public/assets/hero-bg.mp4"
+      poster="public/assets/hero-desktop.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    ></video>
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="shell hero-inner">
       <p class="kicker">Performance-агенція повного циклу</p>
 
       <h1>
-        Маркетинг, що<br>
-        вимірюється у<br>
-        <span>результатах</span>
+        Маркетинг, що вимірюється у <span>результатах</span>
       </h1>
 
       <p class="hero-copy">
@@ -95,7 +102,7 @@
           Замовити консультацію
         </a>
 
-        <a class="btn ghost" href="#cases">
+        <a class="btn btn--ghost" href="#cases">
           Переглянути кейси
         </a>
       </div>
@@ -162,6 +169,10 @@
         <img
           src="public/assets/about.png"
           alt="Команда MetricMind за роботою"
+          width="928"
+          height="1160"
+          loading="lazy"
+          decoding="async"
         >
 
         <figcaption class="roi-badge">
@@ -210,7 +221,7 @@
           маркетингових послуг
         </h2>
       </div>
-
+  
       <p>
         Кожна послуга — частина єдиної екосистеми.
         Ми будуємо інтегровані стратегії,
@@ -219,8 +230,8 @@
     </div>
 
     <div class="shell services-grid">
-      <article>
-        <span class="service-icon">
+      <article class="card">
+        <span class="card__icon">
           <svg viewBox="0 0 28 28" aria-hidden="true">
             <rect x="3" y="3" width="9" height="9" rx="2"/>
             <rect x="16" y="3" width="9" height="9" rx="2"/>
@@ -229,93 +240,93 @@
           </svg>
         </span>
 
-        <h3>SMM та Соціальні мережі</h3>
+        <h3 class="card__title">SMM та Соціальні мережі</h3>
 
-        <p>
+        <p class="card__text">
           Стратегія присутності в Instagram, TikTok, LinkedIn.
           Контент-план, таргетована реклама та глибока
           аналітика аудиторії.
         </p>
       </article>
 
-      <article>
-        <span class="service-icon">
+      <article class="card">
+        <span class="card__icon">
           <svg viewBox="0 0 28 28" aria-hidden="true">
             <circle cx="14" cy="14" r="10"/>
             <path d="M14 8V14L18 16M8 22L10 18M20 22L18 18"/>
           </svg>
         </span>
 
-        <h3>Контекстна реклама</h3>
+        <h3 class="card__title">Контекстна реклама</h3>
 
-        <p>
+        <p class="card__text">
           Google Ads та Meta Ads — налаштування, оптимізація
           та масштабування кампаній з фокусом на ROI та CPA.
         </p>
       </article>
 
-      <article>
-        <span class="service-icon">
+      <article class="card">
+        <span class="card__icon">
           <svg viewBox="0 0 28 28" aria-hidden="true">
             <circle cx="12" cy="12" r="8"/>
             <path d="M18 18L24 24M9 12H15M12 9V15"/>
           </svg>
         </span>
 
-        <h3>SEO-просування</h3>
+        <h3 class="card__title">SEO-просування</h3>
 
-        <p>
+        <p class="card__text">
           Технічний аудит, семантичне ядро, лінкбілдинг
           та контентна стратегія для стабільного зростання
           органічного трафіку.
         </p>
       </article>
 
-      <article>
-        <span class="service-icon">
+      <article class="card">
+        <span class="card__icon">
           <svg viewBox="0 0 28 28" aria-hidden="true">
             <path d="M4 20L10 12L15 18L19 13L24 20H4Z"/>
             <circle cx="22" cy="6" r="3"/>
           </svg>
         </span>
 
-        <h3>Брендинг</h3>
+        <h3 class="card__title">Брендинг</h3>
 
-        <p>
+        <p class="card__text">
           Айдентика, позиціонування та візуальна мова бренду.
           Від логотипу до гайдлайну — все, що вирізняє вас
           серед конкурентів.
         </p>
       </article>
 
-      <article>
-        <span class="service-icon">
+      <article class="card">
+        <span class="card__icon">
           <svg viewBox="0 0 28 28" aria-hidden="true">
             <rect x="3" y="7" width="22" height="16" rx="3"/>
             <path d="M3 12H25M8 17H12M8 20H15"/>
           </svg>
         </span>
 
-        <h3>Email-маркетинг</h3>
+        <h3 class="card__title">Email-маркетинг</h3>
 
-        <p>
+        <p class="card__text">
           Автоматизовані воронки, тригерні розсилки
           та A/B-тестування для максимальної конверсії
           та LTV клієнтів.
         </p>
       </article>
 
-      <article>
-        <span class="service-icon">
+      <article class="card">
+        <span class="card__icon">
           <svg viewBox="0 0 28 28" aria-hidden="true">
             <path d="M4 22V16L9 11L13 15L18 9L24 14V22H4Z"/>
             <circle cx="7" cy="9" r="2.5"/>
           </svg>
         </span>
 
-        <h3>Веб-аналітика</h3>
+        <h3 class="card__title">Веб-аналітика</h3>
 
-        <p>
+        <p class="card__text">
           GA4, Hotjar, дашборди реального часу —
           ми перетворюємо сирі дані на рішення,
           що рухають ваш бізнес вперед.
@@ -400,6 +411,10 @@
           <img
             src="public/assets/case-tech.png"
             alt="TechFlow SaaS"
+            width="640"
+            height="440"
+            loading="lazy"
+            decoding="async"
           >
           <span>Google Ads + SEO</span>
         </div>
@@ -432,6 +447,10 @@
           <img
             src="public/assets/case-style.png"
             alt="StyleHouse Ukraine"
+            width="640"
+            height="440"
+            loading="lazy"
+            decoding="async"
           >
           <span>SMM + Meta Ads</span>
         </div>
@@ -463,6 +482,10 @@
           <img
             src="public/assets/case-cafe.png"
             alt="GrainCafe Chain"
+            width="640"
+            height="440"
+            loading="lazy"
+            decoding="async"
           >
           <span>Брендинг + SMM</span>
         </div>
@@ -504,16 +527,16 @@
 
     <div class="shell pricing-grid">
       <article class="price-card">
-        <b class="plan">Start</b>
+        <b class="price-card__plan">Start</b>
 
-        <div class="price">
+        <div class="price-card__price">
           <strong>15 000</strong>
           <span>грн / міс</span>
         </div>
 
-        <p>Для малого бізнесу та стартапів</p>
+        <p class="price-card__desc">Для малого бізнесу та стартапів</p>
 
-        <ul>
+        <ul class="price-card__features">
           <li>1 канал просування</li>
           <li>SMM: 12 постів / міс</li>
           <li>Базовий таргет</li>
@@ -522,22 +545,22 @@
           <li>Email-підтримка</li>
         </ul>
 
-        <a class="btn ghost" href="#contact">Розпочати</a>
+        <a class="btn btn--ghost btn--block" href="#contact">Розпочати</a>
       </article>
 
-      <article class="price-card popular-card">
-        <div class="popular">Популярний</div>
+      <article class="price-card price-card--popular">
+        <div class="price-card__badge">Популярний</div>
 
-        <b class="plan">Growth</b>
+        <b class="price-card__plan">Growth</b>
 
-        <div class="price">
+        <div class="price-card__price">
           <strong>35 000</strong>
           <span>грн / міс</span>
         </div>
 
-        <p>Для бізнесу, що масштабується</p>
+        <p class="price-card__desc">Для бізнесу, що масштабується</p>
 
-        <ul>
+        <ul class="price-card__features">
           <li>3 канали просування</li>
           <li>SMM: 30 постів / міс</li>
           <li>PPC (Google + Meta)</li>
@@ -547,20 +570,20 @@
           <li>Пріоритетна підтримка</li>
         </ul>
 
-        <a class="btn" href="#contact">Обрати Growth</a>
+        <a class="btn btn--block" href="#contact">Обрати Growth</a>
       </article>
 
       <article class="price-card">
-        <b class="plan">Scale</b>
+        <b class="price-card__plan">Scale</b>
 
-        <div class="price">
+        <div class="price-card__price">
           <strong>65 000</strong>
           <span>грн / міс</span>
         </div>
 
-        <p>Для амбіційних компаній</p>
+        <p class="price-card__desc">Для амбіційних компаній</p>
 
-        <ul>
+        <ul class="price-card__features">
           <li>Необмежені канали</li>
           <li>Повний SMM-менеджмент</li>
           <li>Реклама 360° (усі платформи)</li>
@@ -571,10 +594,94 @@
           <li>Квартальна стратегічна сесія</li>
         </ul>
 
-        <a class="btn ghost" href="#contact">
+        <a class="btn btn--ghost btn--block" href="#contact">
           Обговорити Scale
         </a>
       </article>
+    </div>
+
+    <div class="shell compare">
+      <h3>Порівняння пакетів</h3>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <caption>
+            Порівняння пакетів MetricMind. Вартість вказано за місяць роботи.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Що входить</th>
+              <th scope="colgroup" colspan="3">Пакет</th>
+            </tr>
+            <tr>
+              <th scope="col">Start</th>
+              <th scope="col">Growth</th>
+              <th scope="col">Scale</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Канали просування</th>
+              <td>1</td>
+              <td>3</td>
+              <td>Необмежено</td>
+            </tr>
+            <tr>
+              <th scope="row">SMM-публікації на місяць</th>
+              <td>12</td>
+              <td>30</td>
+              <td>Повне ведення</td>
+            </tr>
+            <tr>
+              <th scope="row">Реклама</th>
+              <td>Базовий таргет</td>
+              <td>Google + Meta</td>
+              <td>Усі платформи (360°)</td>
+            </tr>
+            <tr>
+              <th scope="row">SEO</th>
+              <td><span aria-hidden="true">—</span><span class="sr-only">немає</span></td>
+              <td>Аудит і стратегія</td>
+              <td>SEO + контент-маркетинг</td>
+            </tr>
+            <tr>
+              <th scope="row">Брендинг та дизайн</th>
+              <td><span aria-hidden="true">—</span><span class="sr-only">немає</span></td>
+              <td><span aria-hidden="true">—</span><span class="sr-only">немає</span></td>
+              <td>Входить</td>
+            </tr>
+            <tr>
+              <th scope="row">Звітність</th>
+              <td>Щомісячний звіт</td>
+              <td>Щотижневий звіт, дашборд у реальному часі</td>
+              <td>API-інтеграція аналітики</td>
+            </tr>
+            <tr>
+              <th scope="row">Підтримка</th>
+              <td>Email</td>
+              <td>Пріоритетна</td>
+              <td>Виділений менеджер</td>
+            </tr>
+            <tr>
+              <th scope="row">Вартість, грн / міс</th>
+              <td>15 000</td>
+              <td>35 000</td>
+              <td>65 000</td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td colspan="4">
+                Потрібен індивідуальний пакет?
+                <a href="#contact">Напишіть нам</a>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </div>
 
     <p class="custom-price">
@@ -662,54 +769,169 @@
         </dl>
       </div>
 
-      <form class="form" novalidate>
+      <form
+        class="form"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="post"
+      >
         <h3>Замовити консультацію</h3>
 
-        <div class="form-row">
-          <label>
-            Ваше ім'я
-            <input
-              name="name"
-              placeholder="Олена Кравченко"
-              required
-            >
-          </label>
+        <fieldset class="form__group">
+          <legend class="form__legend">Ваші контакти</legend>
 
-          <label>
-            Email
-            <input
-              type="email"
-              name="email"
-              placeholder="olena@company.ua"
+          <div class="form-row">
+            <div class="form__field">
+              <label class="form__label" for="name">Ваше ім'я</label>
+              <input
+                class="form__input"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Олена Кравченко"
+                autocomplete="name"
+                minlength="2"
+                required
+              >
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="email">Email</label>
+              <input
+                class="form__input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="olena@company.ua"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form__field">
+              <label class="form__label" for="phone">Телефон</label>
+              <input
+                class="form__input"
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+380971234567"
+                autocomplete="tel"
+                pattern="(\+38)?0[0-9]{9}"
+                title="Введіть номер у форматі +380971234567 або 0971234567"
+              >
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="company">Назва компанії</label>
+              <input
+                class="form__input"
+                type="text"
+                id="company"
+                name="company"
+                placeholder="Company LLC"
+                autocomplete="organization"
+              >
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="form__legend">Деталі запиту</legend>
+
+          <div class="form-row">
+            <div class="form__field">
+              <label class="form__label" for="service">Послуга</label>
+              <select class="form__select" id="service" name="service" required>
+                <option value="">Оберіть послугу</option>
+                <option value="smm">SMM та соціальні мережі</option>
+                <option value="ads">Контекстна реклама</option>
+                <option value="seo">SEO-просування</option>
+                <option value="branding">Брендинг</option>
+                <option value="email">Email-маркетинг</option>
+                <option value="analytics">Веб-аналітика</option>
+                <option value="unsure">Ще не визначився(-лась)</option>
+              </select>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="date">Зручна дата розмови</label>
+              <input class="form__input" type="date" id="date" name="date">
+            </div>
+          </div>
+
+          <fieldset class="form__group form__group--radio">
+            <legend class="form__label">Як з вами зв'язатися</legend>
+
+            <div class="form__choices">
+              <div class="form__choice">
+                <input
+                  type="radio"
+                  id="contact-email"
+                  name="contact-method"
+                  value="email"
+                  checked
+                >
+                <label for="contact-email">Email</label>
+              </div>
+
+              <div class="form__choice">
+                <input
+                  type="radio"
+                  id="contact-phone"
+                  name="contact-method"
+                  value="phone"
+                >
+                <label for="contact-phone">Телефон</label>
+              </div>
+
+              <div class="form__choice">
+                <input
+                  type="radio"
+                  id="contact-messenger"
+                  name="contact-method"
+                  value="messenger"
+                >
+                <label for="contact-messenger">Месенджер</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form__field">
+            <label class="form__label" for="message">Повідомлення</label>
+            <textarea
+              class="form__textarea"
+              id="message"
+              name="message"
+              rows="4"
+              minlength="10"
+              maxlength="500"
+              placeholder="Розкажіть про ваш бізнес та маркетингові цілі..."
               required
-            >
-          </label>
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <div class="form__choice form__choice--consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <label for="consent">Погоджуюсь на обробку персональних даних</label>
         </div>
 
-        <label>
-          Назва компанії
-          <input name="company" placeholder="Company LLC">
-        </label>
+        <input
+          class="form__trap"
+          type="text"
+          name="_gotcha"
+          tabindex="-1"
+          autocomplete="off"
+        >
+        <input
+          type="hidden"
+          name="_subject"
+          value="Нова заявка з сайту MetricMind"
+        >
 
-        <label>
-          Телефон
-          <input
-            type="tel"
-            name="phone"
-            placeholder="+38 (0__) ___-__-__"
-          >
-        </label>
-
-        <label>
-          Повідомлення
-          <textarea
-            name="message"
-            rows="3"
-            placeholder="Розкажіть про ваш бізнес та маркетингові цілі..."
-          ></textarea>
-        </label>
-
-        <button class="btn" type="submit">
+        <button class="btn btn--block" type="submit">
           Надіслати заявку
         </button>
 
@@ -717,8 +939,6 @@
           Натискаючи кнопку, ви погоджуєтесь з нашою
           політикою конфіденційності
         </p>
-
-        <p class="form-status" aria-live="polite"></p>
       </form>
     </div>
   </section>
