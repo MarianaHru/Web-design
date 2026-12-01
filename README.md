@@ -2,7 +2,7 @@
 
 Адаптивний односторінковий сайт performance-агенції MetricMind: послуги, галузі, кейси, тарифи та форма заявки.
 
-**Live demo:** https://ВАШ_ЛОГІН.github.io/НАЗВА_РЕПОЗИТОРІЮ/
+**Live demo:** [https://marianahru.github.io/Web-design/](https://marianahru.github.io/Web-design/)
 
 ## Можливості
 
